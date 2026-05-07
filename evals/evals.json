@@ -1,0 +1,29 @@
+{
+  "skill_name": "nextcloud-collectives",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "我的 Nextcloud 知識庫頁面顯示了兩個標題，一個大一個小，看起來很奇怪。這是什麼原因？要怎麼修？",
+      "expected_output": "說明原因是 markdown 內容第一行有 H1 標題（# 標題），而 Collectives 又用檔名顯示頁面標題，造成重複。解法是移除內容中的 H1 行。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "我想在 Nextcloud 的「學無止盡」知識庫裡建立一個三層的結構：工作 > 專案管理 > 會議記錄。這三層都要有自己的頁面內容，不是只有資料夾。要怎麼做？",
+      "expected_output": "說明分層頁面用 Readme.md 模式：先用 collectives_create_page 建立各層頁面，取得 ID；再用 nc_webdav_write_file 寫入 Readme.md 的 WebDAV 路徑，路徑格式為 collectivePath/filePath/Readme.md。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "我用 collectives_create_page 建立頁面時，傳入 parent_id=0 想建在最頂層，但一直回傳 404 錯誤。為什麼？",
+      "expected_output": "說明 parent_id=0 在 Nextcloud Collectives API 不代表根，會導致 404。正確做法是先用 collectives_get_pages 找 filePath 為空字串且 fileName 為 Readme.md 的根頁面，用它的 id 當 parent_id。",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "我要把 Nextcloud 上 Project/research 目錄下的 80 個 markdown 檔，整批搬移到知識庫中，大概有 3 層目錄結構。應該怎麼規劃這個工作？中途如果斷掉了怎麼辦？",
+      "expected_output": "說明分層建立策略（先分層頁面後葉頁面）、批次寫入注意事項、以及用 size=0 找出未完成頁面的斷點續傳方法。",
+      "files": []
+    }
+  ]
+}
