@@ -66,9 +66,9 @@ Nextcloud Collectives **不支援** 一般 Markdown 的相對路徑連結（`[�
 
 ### URL 格式
 
-Collectives 頁面連結有兩種 URL 格式，取決於頁面標題是否含特殊字元：
+Collectives 頁面連結有兩種 URL 格式：
 
-**格式 A：一般標題（中文、英文字母、數字）**
+**格式 A：路徑全段無空格**
 
 ```
 {base_url}/apps/collectives/{collective_name}/{filePath}/{title}?fileId={page_id}
@@ -80,10 +80,10 @@ Collectives 頁面連結有兩種 URL 格式，取決於頁面標題是否含特
 
 範例（目標頁 title="目標知識庫"，filePath="飲食建議"，id=6121711）：
 ```
-https://nextcloud.example.com/apps/collectives/健康人生/飲食建議/目標知識庫?fileId=6121711
+https://nextcloud.tseng-network.com/apps/collectives/健康人生/飲食建議/目標知識庫?fileId=6121711
 ```
 
-**格式 B：標題含特殊字元（`:`、`→`、空格以外的符號）**
+**格式 B：路徑任一段含空格，或標題含特殊字元（`:`、`→`、`、`、`-` 等）**
 
 ```
 {base_url}/apps/collectives/{collective_name}/{slug}-{page_id}
@@ -95,8 +95,10 @@ https://nextcloud.example.com/apps/collectives/健康人生/飲食建議/目標�
 
 範例（title="階段一：150→135 kg"，id=6120398）：
 ```
-https://nextcloud.example.com/apps/collectives/健康人生/150-135-kg-6120398
+https://nextcloud.tseng-network.com/apps/collectives/健康人生/150-135-kg-6120398
 ```
+
+> ⚠️ **空格是格式 B 的主要觸發條件**：Collectives URL routing 對路徑中的空格處理有缺陷，只要 filePath 的任一目錄名（如 `SQL Server`、`Nginx Proxy Manager`）或頁面標題本身（如 `JSON 與進階 SQL`）含有空格，格式 A 就會渲染失敗，必須改用格式 B。即使頁面標題是純中文無空格，只要其祖先目錄名有空格，也必須用格式 B。
 
 ### Markdown 寫法
 
@@ -110,17 +112,19 @@ https://nextcloud.example.com/apps/collectives/健康人生/150-135-kg-6120398
 
 實際範例：
 ```markdown
-[目標知識庫](https://nextcloud.example.com/apps/collectives/健康人生/飲食建議/目標知識庫?fileId=6121711 (preview))
+[目標知識庫](https://nextcloud.tseng-network.com/apps/collectives/健康人生/飲食建議/目標知識庫?fileId=6121711 (preview))
 
-[階段一：150→135 kg](https://nextcloud.example.com/apps/collectives/健康人生/150-135-kg-6120398 (preview))
+[階段一：150→135 kg](https://nextcloud.tseng-network.com/apps/collectives/健康人生/150-135-kg-6120398 (preview))
 ```
 
 ### 如何取得連結所需資訊
 
 1. 呼叫 `collectives_get_pages` 取得目標頁的 `id`、`filePath`、`fileName`、`title`
-2. 判斷格式：title 是否含 `:` `→` `—` 等特殊字元？
-   - 否 → 用格式 A（路徑 + `?fileId`）
-   - 是 → 用格式 B（slug + id）
+2. 判斷格式（滿足任一條件 → 格式 B）：
+   - title 含特殊字元（`:` `→` `—` `、` `-` 等）
+   - title 含空格（如 `JSON 與進階 SQL`、`與 MySQL 的差異`）
+   - filePath 的任一目錄段含空格（如 `SQL Server`、`Nginx Proxy Manager`）
+   - 以上皆無 → 格式 A
 3. Slug 轉換規則（格式 B）：
    - 全部轉小寫
    - 所有非字母數字字元（包含中文以外）轉為 `-`

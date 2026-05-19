@@ -144,9 +144,9 @@ Collectives 以**檔名**作為頁面標題，若內容第一行有 `# 標題` �
 使用可點擊的 Markdown 連結，**顯示名稱應為有意義的文字**，而非原始 URL：
 
 ```markdown
-✅ [公司雲端平台](https://cloud.example.com)
-✅ [Portainer 容器管理](https://docker.example.com)
-❌ [https://nextcloud.example.com/apps/collectives/...%E9%95%B7URL...](https://...)
+✅ [桃捷雲平台](https://cloud.tymetro.com.tw)
+✅ [Portainer 容器管理](https://docker.tymetro.com.tw)
+❌ [https://nextcloud.tseng-network.com/apps/collectives/...%E9%95%B7URL...](https://...)
 ```
 
 Collectives 站內 cross-page 連結尤其容易產生 URL-encoded 亂碼顯示名稱，務必替換為正常文字標籤。
@@ -156,10 +156,10 @@ Collectives 站內 cross-page 連結尤其容易產生 URL-encoded 亂碼顯示�
 使用 inline backtick 包覆，方便在 UI 中一鍵複製：
 
 ```markdown
-✅ **IP 位址**：`192.168.1.100`
+✅ **IP 位址**：`192.168.12.148`
 ✅ **帳號**：`ubuntu`
 ✅ 執行 `sudo systemctl restart kafka.service`
-❌ IP 位址：192.168.1.100（裸值，無法一鍵複製）
+❌ IP 位址：192.168.12.148（裸值，無法一鍵複製）
 ```
 
 ### 帳號 / 密碼（需一鍵複製）
